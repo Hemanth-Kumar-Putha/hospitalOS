@@ -1,0 +1,30 @@
+HospitalOS
+│
+├── Dashboard
+│   ├── Patient Count
+│   ├── Bed Occupancy
+│   ├── Revenue
+│   └── Alerts
+│
+├── Patients
+│   ├── Search
+│   ├── Add Patient
+│   └── Medical Records
+│
+├── Inventory
+│   ├── Medicines
+│   ├── Equipment
+│   └── Low Stock Alerts
+│
+├── Hospital Map
+│   ├── Ground Floor
+│   ├── ICU
+│   ├── OT
+│   └── Pharmacy
+│
+├── Analytics
+│   ├── Charts
+│   ├── Trends
+│   └── Reports
+│
+└── Settings

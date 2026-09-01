@@ -1,0 +1,16 @@
+To turn on the database, go to python environment, venv and then run the command uvicorn main:app --reload
+You can go to pgAdmin for this too
+
+Then go to D:\Flutter Projects\Hospital Management\hospitalos> flutter run -d chrome for the application to run
+
+Go to psql -U postgres for database settings password is hospital123
+
+To activate venv 
+
+D:\Flutter Projects\Hospital Management> python -m venv venv                                      
+PS D:\Flutter Projects\Hospital Management> cd backend                     
+PS D:\Flutter Projects\Hospital Management\backend> python -m venv venv
+PS D:\Flutter Projects\Hospital Management\backend> venv\Scripts\activate
+(venv) PS D:\Flutter Projects\Hospital Management\backend> uvicorn main:app --reload     
+
+To update the database columns or add them and to make it visible on the application you need to change the users.dart user_page.dart and main.py
