@@ -1,6 +1,0 @@
-To turn on the database, go to python environment, venv and then run the command uvicorn main:app --reload
-You can go to pgAdmin for this too
-
-Then go to D:\Flutter Projects\Hospital Management\hospitalos> flutter run -d chrome for the application to run
-
-Go to psql -U postgres for database settings password is hospital123
