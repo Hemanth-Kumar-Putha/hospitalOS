@@ -1,0 +1,80 @@
+{
+  "email": "hi123@skylink.av",
+  "password": "hi@1231231235"
+}
+
+  "work_email": "rahul.sharma@skylink.av",
+  "job_title": "Network Planning Analyst",
+  "department_code": "NETWORK",
+  "email": "rahul.sharma@skylink.av",
+  "initial_password": "SkyLink-Test-2026!"
+
+for testing 
+
+import 'package:flutter/material.dart';
+import 'features/network_map/presentation/map_page.dart';
+
+void main() {
+  runApp(const MapTestApp());
+}
+
+class MapTestApp extends StatelessWidget {
+  const MapTestApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MapPage(),
+    );
+  }
+}
+
+main.dart
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/app_router.dart';
+import 'core/app_theme.dart';
+
+void main() => runApp(const ProviderScope(child: SkyLinkApp()));
+
+class SkyLinkApp extends StatelessWidget {
+  const SkyLinkApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'SkyLink Airways',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark(),
+      routerConfig: appRouter,
+    );
+  }
+}
+
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'features/network_map/presentation/map_page.dart';
+
+void main() {
+  runApp(
+    const ProviderScope(
+      child: MapTestApp(),
+    ),
+  );
+}
+
+class MapTestApp extends StatelessWidget {
+  const MapTestApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MapPage(),
+    );
+  }
+}
