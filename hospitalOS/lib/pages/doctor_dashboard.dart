@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../services/session_manager.dart';
+import '../services/user_service.dart';
 import 'doctor_public_profile_page.dart';
+import 'doctor_schedule_page.dart';
 import 'profile_page.dart';
 
 class DoctorDashboard extends StatelessWidget {
@@ -24,7 +26,7 @@ class DoctorDashboard extends StatelessWidget {
           children: [
 
             Text(
-              "Welcome, Dr. ${SessionManager.username ?? ''}",
+              "Welcome, ${UserService.formatDoctorName(SessionManager.username ?? '')}",
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -32,6 +34,37 @@ class DoctorDashboard extends StatelessWidget {
             ),
 
             const SizedBox(height: 30),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.calendar_month,
+                  color: Color(0xFF4EA8DE),
+                ),
+                title: const Text(
+                  "My Schedule & Universal Calendar",
+                ),
+                subtitle: const Text(
+                  "Manage hourly & minute-level availability in UTC and view appointments",
+                ),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios,
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => DoctorSchedulePage(
+                        doctorId: SessionManager.userId,
+                        doctorName: SessionManager.username,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            const SizedBox(height: 12),
 
             Card(
               child: ListTile(

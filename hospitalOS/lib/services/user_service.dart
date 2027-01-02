@@ -16,6 +16,15 @@ class UserService {
   static const String baseUrl =
       'http://127.0.0.1:8000';
 
+  static String formatDoctorName(String name) {
+    final cleaned = name
+        .trim()
+        .replaceFirst(RegExp(r'^(?:dr\.?|doctor)\s+', caseSensitive: false), '')
+        .trim();
+    if (cleaned.isEmpty) return '';
+    return 'Dr. $cleaned';
+  }
+
   static Future<List<User>> getUsers() async {
 
     final response = await http.get(
@@ -39,27 +48,39 @@ class UserService {
     required String role,
     String? phoneNumber,
     String? email,
+    Map<String, dynamic>? extraFields,
   }) async {
+    final payload = <String, dynamic>{
+      'full_name': fullName,
+      'username': username,
+      'password': password,
+      'role': role,
+      'phone_number': phoneNumber,
+      'email': email,
+      if (extraFields != null) ...extraFields,
+    };
 
     final response = await http.post(
       Uri.parse('$baseUrl/users'),
       headers: {
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'full_name': fullName,
-        'username': username,
-        'password': password,
-        'role': role,
-        'phone_number': phoneNumber,
-        'email': email,
-      }),
+      body: jsonEncode(payload),
     );
 
     if (response.statusCode != 200) {
       throw Exception(
         'Failed to create user: ${response.body}',
       );
+    }
+  }
+
+  static Future<void> deleteUser(int id) async {
+    final response = await http.delete(
+      Uri.parse('$baseUrl/users/$id'),
+    );
+    if (response.statusCode != 200) {
+      throw Exception('Failed to delete user: ${response.body}');
     }
   }
   static Future<Map<String, dynamic>>

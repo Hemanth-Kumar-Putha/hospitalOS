@@ -13,6 +13,7 @@ import 'pages/pharmacy_dashboard.dart';
 import 'pages/profile_page.dart';
 import 'pages/admin_appointment.dart';
 import 'pages/doctor_page.dart';
+import 'pages/contact_page.dart';
 
 class AppRoutes {
   static const home = "/";
@@ -37,9 +38,6 @@ class AppRoutes {
     const PharmacyDashboard(),
     '/profile': (context) =>
     const ProfilePage(),
-    "/admin": (context) =>
-    const AdminDashboard(),
-
       //"/appointments": (context) =>
           //const AppointmentPage(),
 
@@ -49,5 +47,7 @@ class AppRoutes {
           const AdminAppointmentsPage(),
       '/doctors': (context) =>
       const DoctorsPage(),
+      '/contact': (context) =>
+      const ContactPage(),
     };
 }

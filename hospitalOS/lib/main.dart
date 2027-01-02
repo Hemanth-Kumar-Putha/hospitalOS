@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'routes.dart';
-import 'pages/digital_twin_page.dart';
+import 'themes/app_theme.dart';
 
 void main() {
   runApp(const HospitalOS());
@@ -14,15 +14,9 @@ class HospitalOS extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'HospitalOS',
-
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF222327),
-      ),
-
+      theme: AppTheme.darkTheme,
       initialRoute: "/",
       routes: AppRoutes.routes,
-
-    
     );
   }
 }

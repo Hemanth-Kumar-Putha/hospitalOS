@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/fullscreen_section.dart';
 import '../widgets/app_navbar.dart';
 import '../widgets/featured_doctors_carousel.dart';
+import '../widgets/site_footer.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -109,13 +110,7 @@ class HomePage extends StatelessWidget {
             FeaturedDoctorsCarousel(),
 
             // FOOTER
-            Container(
-              height: 120,
-              alignment: Alignment.center,
-              child: const Text(
-                "© HospitalOS",
-              ),
-            ),
+            const SiteFooter(),
           ],
         ),
       ),

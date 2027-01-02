@@ -12,6 +12,8 @@ class Doctor {
 
   final String? profilePhoto;
 
+  final String bio;
+
   Doctor({
     required this.id,
     required this.fullName,
@@ -19,6 +21,7 @@ class Doctor {
     required this.department,
     required this.specialization,
     this.profilePhoto,
+    this.bio = "",
   });
 
   factory Doctor.fromJson(
@@ -42,6 +45,9 @@ class Doctor {
 
       profilePhoto:
           json["profile_photo"],
+
+      bio:
+          json["bio"] ?? "",
     );
   }
 }
